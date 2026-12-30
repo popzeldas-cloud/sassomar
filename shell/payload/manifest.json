@@ -1,0 +1,7 @@
+{
+  "name": "Facturo",
+  "mark": "F",
+  "dataDir": "Facturo",
+  "entry": "index.html",
+  "version": "1.0.0"
+}

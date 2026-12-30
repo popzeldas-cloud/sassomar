@@ -1,0 +1,35 @@
+appId: com.sassomar.console
+productName: SassOmar
+copyright: SassOmar
+directories:
+  output: release
+  buildResources: build
+asar: true
+compression: normal
+electronDist: node_modules/electron/dist
+files:
+  - src/**/*
+  - package.json
+  - "!**/*.map"
+  - "!src/main/selftest.js"
+  - "!src/main/shots.js"
+  - "!src/shared/vendor.js"
+extraMetadata:
+  name: sassomar-console
+win:
+  icon: build/icon.ico
+  requestedExecutionLevel: asInvoker
+  target:
+    - nsis
+    - portable
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  allowElevation: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: SassOmar
+  artifactName: SassOmar-Setup-${version}.exe
+portable:
+  artifactName: SassOmar-Portable-${version}.exe

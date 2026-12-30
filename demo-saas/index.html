@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:;">
+<title>Mémo — Bloc-notes hors-ligne</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><span class="dot">M</span><div><strong>Mémo</strong><em>Bloc-notes hors-ligne</em></div></div>
+  <span class="pill" id="count">0 note</span>
+</header>
+
+<main class="wrap">
+  <form id="form" class="composer">
+    <input id="title" maxlength="80" placeholder="Titre de la note" required>
+    <textarea id="body" rows="3" maxlength="2000" placeholder="Écrivez ici…" required></textarea>
+    <div class="row">
+      <button type="submit" class="primary">Ajouter</button>
+      <button type="button" class="ghost" id="clear">Tout effacer</button>
+    </div>
+  </form>
+  <section id="list" class="list"></section>
+  <p id="empty" class="empty">Aucune note pour l'instant.</p>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

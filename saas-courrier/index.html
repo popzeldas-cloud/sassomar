@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://generativelanguage.googleapis.com; img-src 'self' data: blob:; font-src 'self' data:;">
+<title>Murasil — Correspondance administrative IA</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark">M</div>
+    <div>
+      <h1>Murasil</h1>
+      <p>Rédaction de courriers administratifs par IA</p>
+    </div>
+  </div>
+  <div class="key-state" id="key-state">Clé Gemini : non configurée</div>
+</header>
+<div class="lic-bar" id="lic-bar">Licence : chargement…</div>
+
+<main>
+  <section class="panel">
+    <h2>1. Votre clé API Gemini (gratuite)</h2>
+    <p class="muted">Créez une clé sur votre compte Google, puis collez-la ci-dessous. Elle reste stockée uniquement sur ce PC.</p>
+    <div class="row">
+      <a class="btn ghost" id="btn-create-key" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Créer ma clé sur Google AI Studio ↗</a>
+    </div>
+    <div class="row">
+      <input type="password" id="api-key" placeholder="Collez votre clé API Gemini (AIza…)" autocomplete="off">
+      <button class="btn primary" id="btn-save-key">Enregistrer</button>
+      <button class="btn ghost" id="btn-clear-key">Effacer</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>2. Le courrier à rédiger</h2>
+    <div class="row">
+      <label class="inline">Modèle IA
+        <select id="f-model"><option value="gemini-3.8-flash">gemini-3.8-flash</option></select>
+      </label>
+      <button class="btn ghost" id="btn-models">Lister mes modèles</button>
+      <span class="muted" id="model-status"></span>
+    </div>
+    <div class="grid">
+      <label>Structure / Service (expéditeur)
+        <input id="f-from" placeholder="Ex. Direction des Ressources Humaines">
+      </label>
+      <label>Destinataire
+        <input id="f-to" placeholder="Ex. Monsieur le Directeur de…">
+      </label>
+      <label>Objet
+        <input id="f-subject" placeholder="Ex. Demande de congé annuel">
+      </label>
+      <label>Type de courrier
+        <select id="f-type">
+          <option>Demande</option>
+          <option>Réclamation</option>
+          <option>Invitation</option>
+          <option>Attestation</option>
+          <option>Circulaire</option>
+          <option>Note de service</option>
+          <option>Remerciement</option>
+          <option>Autre</option>
+        </select>
+      </label>
+      <label>Langue du courrier
+        <select id="f-lang">
+          <option value="fr">Français</option>
+          <option value="ar">Arabe (العربية)</option>
+        </select>
+      </label>
+      <label>Ton
+        <select id="f-tone">
+          <option>Formel administratif</option>
+          <option>Neutre</option>
+          <option>Insistant</option>
+        </select>
+      </label>
+    </div>
+    <label class="full">Consignes / contexte (détails à inclure)
+      <textarea id="f-notes" rows="3" placeholder="Dates, références, montants, arguments à mettre en avant…"></textarea>
+    </label>
+    <div class="row">
+      <button class="btn primary" id="btn-generate">Générer le courrier</button>
+      <span class="muted" id="gen-status"></span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Résultat (modifiable)</h2>
+    <div id="letter-wrap">
+      <div id="letter" class="letter" contenteditable="true" spellcheck="false"></div>
+    </div>
+    <div class="row">
+      <button class="btn primary" id="btn-pdf" disabled>Exporter en PDF</button>
+      <button class="btn ghost" id="btn-doc" disabled>Exporter en DOC</button>
+      <button class="btn ghost" id="btn-copy" disabled>Copier le texte</button>
+    </div>
+  </section>
+</main>
+
+<div id="toasts"></div>
+<script src="vendor/html2pdf.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

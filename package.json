@@ -1,0 +1,30 @@
+{
+  "name": "sassomar-console",
+  "version": "1.0.0",
+  "description": "SassOmar Console - application de gestion sous licence, protegee contre l'usage multiple.",
+  "author": "SassOmar",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "src/main/index.js",
+  "scripts": {
+    "start": "electron .",
+    "selftest": "electron . --selftest",
+    "shell": "electron shell",
+    "shell:selftest": "electron shell --selftest",
+    "build:app": "node factory/build.cjs",
+    "icons": "python tools/make-icon.py",
+    "keys:init": "node tools/keys.cjs",
+    "keygen:cli": "node tools/keygen-cli.cjs",
+    "dist:client": "electron-builder --config electron-builder.client.yml",
+    "dist": "npm run icons && npm run dist:client",
+    "android:setup": "node factory/android/setup.cjs"
+  },
+  "devDependencies": {
+    "clean-css": "^5.3.3",
+    "electron": "^38.8.6",
+    "electron-builder": "^26.18.0",
+    "html-minifier-terser": "^8.0.0",
+    "javascript-obfuscator": "^5.12.3",
+    "terser": "^5.51.4"
+  }
+}

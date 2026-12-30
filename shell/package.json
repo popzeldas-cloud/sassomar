@@ -1,0 +1,9 @@
+{
+  "name": "sassomar-shell",
+  "version": "1.0.0",
+  "description": "Coquille generique SassOmar : conteneur Electron sous licence qui charge une application web hors-ligne.",
+  "author": "SassOmar",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "src/main/index.js"
+}

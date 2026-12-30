@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:;">
+<title>Facturo — Facturation hors-ligne</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="mark">F</span><div><strong>Facturo</strong><em>Facturation hors-ligne</em></div></div>
+  <div class="tag">Vos données restent sur ce PC</div>
+</header>
+
+<main class="wrap">
+  <section class="stats" id="stats"></section>
+
+  <section class="panel">
+    <h2>Nouvelle facture</h2>
+    <form id="form" class="form">
+      <div class="grid">
+        <label>Client<input id="f-client" maxlength="80" required placeholder="Nom du client"></label>
+        <label>Date<input id="f-date" type="date" required></label>
+        <label>Désignation<input id="f-label" maxlength="120" required placeholder="Prestation ou produit"></label>
+        <label>Montant (DA)<input id="f-amount" type="number" min="0" step="100" required placeholder="0"></label>
+      </div>
+      <div class="actions">
+        <button type="submit" class="primary">Ajouter la facture</button>
+        <button type="button" class="ghost" id="btn-reset">Vider</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Factures <span class="count" id="count"></span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Client</th><th>Désignation</th><th>Date</th><th class="num">Montant</th><th>Statut</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div id="empty" class="empty">Aucune facture. Ajoutez-en une ci-dessus.</div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

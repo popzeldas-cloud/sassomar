@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Manuel d'utilisation — SassOmar Console</title>
+<style>
+  :root{
+    --cedar-900:#14201a; --cedar-800:#1c2d24; --cedar-700:#274536;
+    --sand:#f4efe4; --sand-2:#e9e1d0; --paper:#fffdf8; --ink:#1e2a24;
+    --muted:#6d7a70; --gold:#b98b2e; --gold-soft:#e6c877; --line:#e2dacb;
+    --ok:#2f7d55; --bad:#b83a30;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif;font-size:11.5pt;line-height:1.5;}
+  .page{padding:6mm 4mm;}
+  h1{font-size:24pt;letter-spacing:-.02em;margin:0 0 4mm;color:var(--cedar-900);}
+  h2{font-size:16pt;margin:0 0 3mm;color:var(--cedar-800);border-bottom:2px solid var(--gold);padding-bottom:2mm;}
+  h3{font-size:12.5pt;margin:5mm 0 2mm;color:var(--cedar-700);}
+  p{margin:0 0 2.5mm;}
+  ul,ol{margin:0 0 3mm;padding-left:6mm;}
+  li{margin-bottom:1.4mm;}
+  .muted{color:var(--muted);}
+  .mini{font-size:9.5pt;color:var(--muted);}
+  .mono{font-family:"Cascadia Mono",Consolas,monospace;font-size:10pt;}
+  .section{page-break-before:always;}
+  .cover{page-break-after:always;text-align:center;padding-top:40mm;}
+  .cover .mark{width:30mm;height:30mm;border-radius:8mm;background:linear-gradient(150deg,var(--cedar-700),var(--cedar-900));color:var(--gold-soft);font-size:40pt;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 10mm;}
+  .cover h1{font-size:30pt;}
+  .cover .sub{font-size:14pt;color:var(--gold);margin-bottom:30mm;}
+  .cover .meta{color:var(--muted);font-size:11pt;}
+  table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:10.5pt;}
+  th{text-align:left;background:var(--sand-2);padding:2mm 3mm;border:1px solid var(--line);font-size:10pt;text-transform:uppercase;letter-spacing:.04em;color:var(--cedar-800);}
+  td{padding:2mm 3mm;border:1px solid var(--line);vertical-align:top;}
+  .box{background:var(--sand);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:3mm;padding:3mm 4mm;margin:3mm 0;}
+  .box.warn{border-left-color:var(--bad);background:#fbeceb;}
+  .box.ok{border-left-color:var(--ok);background:#ecf6f0;}
+  .toc li{margin-bottom:2mm;}
+  .badge{display:inline-block;padding:.5mm 2.5mm;border-radius:999px;font-size:9pt;font-weight:600;background:var(--sand-2);color:var(--cedar-800);}
+  .steps{counter-reset:s;list-style:none;padding-left:0;}
+  .steps li{counter-increment:s;position:relative;padding-left:9mm;margin-bottom:2.5mm;}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:6mm;height:6mm;border-radius:50%;background:var(--cedar-700);color:#fff;display:flex;align-items:center;justify-content:center;font-size:9.5pt;font-weight:700;}
+  code{background:var(--sand-2);padding:.3mm 1.5mm;border-radius:1.5mm;font-family:"Cascadia Mono",Consolas,monospace;font-size:9.5pt;}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="mark">S</div>
+  <h1>SassOmar Console</h1>
+  <div class="sub">Manuel d'utilisation</div>
+  <p class="meta">Gestion des clients, émission des licences<br>et compilation des applications hors-ligne</p>
+  <p class="meta" style="margin-top:20mm;">Version 1.0.0 — Décembre 2026<br>Aflou Academy · SassOmar</p>
+</div>
+
+<div class="page">
+  <h2>Sommaire</h2>
+  <ol class="toc">
+    <li>Présentation de la Console</li>
+    <li>Démarrage et activation de la licence</li>
+    <li>Vue d'ensemble de l'interface</li>
+    <li>Tableau de bord</li>
+    <li>Clients</li>
+    <li>Appareils</li>
+    <li>Usine — compiler un SaaS en .exe ou .apk</li>
+    <li>Émission — générer les clés de licence</li>
+    <li>Journal</li>
+    <li>Licence</li>
+    <li>Réglages</li>
+    <li>Flux complet : de la compilation à l'activation client</li>
+    <li>Sécurité et bonnes pratiques</li>
+    <li>Dépannage et questions fréquentes</li>
+  </ol>
+</div>
+
+<div class="page section">
+  <h2>1. Présentation de la Console</h2>
+  <p>La <strong>Console SassOmar</strong> est votre outil de fabricant. Elle réunit, dans une seule interface, tout ce dont vous avez besoin pour vendre et protéger vos applications hors-ligne :</p>
+  <ul>
+    <li><strong>Gérer vos clients</strong> et les machines autorisées ;</li>
+    <li><strong>Émettre des licences</strong> uniques, liées à la machine de chaque client ;</li>
+    <li><strong>Compiler vos SaaS</strong> (fichiers HTML/JS/CSS) en exécutables Windows protégés ;</li>
+    <li><strong>Suivre l'activité</strong> via un journal et un tableau de bord.</li>
+  </ul>
+  <p>Toutes les données sont stockées <strong>localement sur ce PC</strong> (base SQLite). Aucune donnée ne sort de la machine : tout fonctionne en local, sans serveur.</p>
+  <div class="box ok">
+    <strong>Principe de protection.</strong> Chaque application livrée exige une clé de licence valable uniquement pour le code machine du client. Le client vous envoie son code machine, vous émettez la clé depuis la Console, il l'active une fois. L'application est ensuite scellée à son poste.
+  </div>
+  <h3>Les huit menus</h3>
+  <table>
+    <tr><th>Menu</th><th>Rôle en une phrase</th></tr>
+    <tr><td>Tableau de bord</td><td>Vue d'ensemble de l'activité et de la licence.</td></tr>
+    <tr><td>Clients</td><td>Votre fichier clients.</td></tr>
+    <tr><td>Appareils</td><td>Les machines rattachées à vos clients.</td></tr>
+    <tr><td>Usine</td><td>Compiler un SaaS en .exe (Windows) ou .apk (Android) sous licence.</td></tr>
+    <tr><td>Émission</td><td>Générer les clés de licence client.</td></tr>
+    <tr><td>Journal</td><td>Traçabilité des accès et décisions.</td></tr>
+    <tr><td>Licence</td><td>État de la protection de cette installation.</td></tr>
+    <tr><td>Réglages</td><td>Identité affichée et données locales.</td></tr>
+  </table>
+</div>
+
+<div class="page section">
+  <h2>2. Démarrage et activation de la licence</h2>
+  <p>Au premier lancement, la Console affiche un <strong>écran de licence</strong> (le « gate »). Tant qu'une licence valide n'est pas activée, l'accès aux menus est verrouillé.</p>
+  <ol class="steps">
+    <li>Lisez le <strong>code machine</strong> affiché (format <code>ABCD-EFGH-IJKL-MNOP</code>). Copiez-le avec le bouton <strong>Copier</strong>.</li>
+    <li>Envoyez ce code à votre revendeur / fabricant (WhatsApp, e-mail…).</li>
+    <li>Vous recevez une <strong>clé SASSO1…</strong> valable uniquement pour ce code.</li>
+    <li>Collez la clé dans le champ prévu (bouton <strong>Coller</strong> ou Ctrl+V), puis cliquez sur <strong>Activer la licence</strong>.</li>
+  </ol>
+  <p>L'activation ne se fait <strong>qu'une fois</strong>. La licence est ensuite scellée au poste (chiffrement lié au matériel). Aux lancements suivants, la Console s'ouvre directement.</p>
+  <div class="box warn">
+    <strong>Si l'accès est suspendu</strong> (licence expirée, révoquée ou matériel changé) : l'écran de licence réapparaît avec le motif. Envoyez à nouveau votre code machine au fabricant pour obtenir une clé renouvelée.
+  </div>
+  <h3>Vérification périodique</h3>
+  <p>La licence est recontrôlée automatiquement en arrière-plan. Le bouton <strong>Vérifier la licence</strong> (en haut à droite) force un contrôle immédiat. La pastille de couleur indique l'état : <span class="badge">vert = valide</span> <span class="badge">orange = avertissement</span> <span class="badge">rouge = bloquée</span>.</p>
+</div>
+
+<div class="page section">
+  <h2>3. Vue d'ensemble de l'interface</h2>
+  <h3>Barre latérale (gauche)</h3>
+  <ul>
+    <li>En haut : la marque <strong>SassOmar</strong> et votre formule / nom de client.</li>
+    <li>Les <strong>huit onglets</strong> de navigation.</li>
+    <li>En bas : le <strong>badge de licence</strong> (validité, expiration) et le <strong>code machine</strong> de ce PC.</li>
+  </ul>
+  <h3>Barre supérieure</h3>
+  <ul>
+    <li>Le <strong>titre</strong> et le sous-titre du menu actif.</li>
+    <li>Le bouton <strong>Vérifier la licence</strong> et la <strong>pastille d'état</strong>.</li>
+  </ul>
+  <h3>Zone principale</h3>
+  <p>Le contenu du menu sélectionné : cartes, tableaux, formulaires. Les notifications (« toasts ») apparaissent en bas à droite pour confirmer chaque action.</p>
+  <div class="box">
+    <strong>Astuce.</strong> Les tableaux sont filtrables/recherchables quand un champ de recherche est présent. Les exports CSV se font depuis les menus Clients et Appareils.
+  </div>
+</div>
+
+<div class="page section">
+  <h2>4. Tableau de bord</h2>
+  <p>La vue d'ensemble de votre activité, affichée à l'ouverture de la Console.</p>
+  <h3>Cartes de statistiques</h3>
+  <table>
+    <tr><th>Carte</th><th>Signification</th></tr>
+    <tr><td>Clients</td><td>Nombre de fiches clients, avec la limite de votre formule.</td></tr>
+    <tr><td>Appareils suivis</td><td>Nombre de machines enregistrées, dont le nombre d'autorisées.</td></tr>
+    <tr><td>Blocs &amp; alertes</td><td>Machines bloquées (carte mise en avant si &gt; 0).</td></tr>
+    <tr><td>Accès (7 jours)</td><td>Événements enregistrés sur la semaine.</td></tr>
+    <tr><td>Formule</td><td>Votre formule de licence et son expiration.</td></tr>
+  </table>
+  <h3>Panneaux</h3>
+  <ul>
+    <li><strong>Derniers événements</strong> : les 8 dernières lignes du journal (heure, type, machine, détail).</li>
+    <li><strong>Répartition par formule</strong> : barres Standard / Pro / Business / Entreprise.</li>
+    <li><strong>Licence</strong> : référence, client, machines attachées, expiration. Le contrôle est local (à chaque démarrage et toutes les 6 h).</li>
+  </ul>
+</div>
+
+<div class="page section">
+  <h2>5. Clients</h2>
+  <p>Votre fichier clients, stocké sur ce PC. La limite de fiches dépend de la formule : <strong>Standard = 200</strong>, <strong>Pro = 2000</strong>, Business/Entreprise = illimité.</p>
+  <h3>Actions</h3>
+  <ul>
+    <li><strong>Recherche</strong> : par nom, téléphone ou ville.</li>
+    <li><strong>+ Nouveau client</strong> : ouvre le formulaire.</li>
+    <li><strong>Export CSV</strong> : exporte la liste (fichier <code>sassomar-clients.csv</code>).</li>
+    <li>Sur chaque fiche : <strong>Modifier</strong> et <strong>Supprimer</strong> (la suppression retire aussi ses appareils).</li>
+  </ul>
+  <h3>Champs du formulaire client</h3>
+  <table>
+    <tr><th>Champ</th><th>Description</th></tr>
+    <tr><td>Nom *</td><td>Obligatoire. Nom du client / de la boutique.</td></tr>
+    <tr><td>Téléphone</td><td>Contact, ex. +213 …</td></tr>
+    <tr><td>Ville</td><td>Localisation.</td></tr>
+    <tr><td>Formule</td><td>Standard, Pro, Business ou Entreprise.</td></tr>
+    <tr><td>Statut</td><td>Actif ou Suspendu.</td></tr>
+    <tr><td>Note</td><td>Commentaire libre (400 caractères max).</td></tr>
+  </table>
+</div>
+
+<div class="page section">
+  <h2>6. Appareils</h2>
+  <p>Les machines rattachées à vos clients : le suivi des postes autorisés à utiliser vos applications.</p>
+  <h3>Actions</h3>
+  <ul>
+    <li><strong>Filtre par client</strong> ou « Tous les clients ».</li>
+    <li><strong>+ Attacher une machine</strong> : enregistre un poste.</li>
+    <li><strong>Export CSV</strong> (<code>sassomar-appareils.csv</code>).</li>
+    <li>Sur chaque machine : <strong>Autoriser / Bloquer</strong> et <strong>Retirer</strong>.</li>
+  </ul>
+  <h3>Champs du formulaire appareil</h3>
+  <table>
+    <tr><th>Champ</th><th>Description</th></tr>
+    <tr><td>Client *</td><td>Le client propriétaire de la machine.</td></tr>
+    <tr><td>Code machine *</td><td>Format <code>ABCD-EFGH-IJKL-MNOP</code>, envoyé par le client.</td></tr>
+    <tr><td>Libellé</td><td>Nom convivial, ex. « PC bureau ».</td></tr>
+    <tr><td>Système</td><td>Windows, Android, macOS, Autre.</td></tr>
+  </table>
+  <p>Le tableau affiche le code, le client, le libellé, le système, le statut (autorisée/bloquée) et la dernière activité.</p>
+  <div class="box">
+    <strong>Bloquer une machine</strong> marque le poste comme refusé dans votre suivi. Pour annuler ensuite une licence, utilisez « Révoquer » dans l'onglet Émission (elle ne pourra plus être ré-émise ni rattachée).
+  </div>
+</div>
+
+<div class="page section">
+  <h2>7. Usine — compiler un SaaS en .exe ou .apk</h2>
+  <p>L'Usine transforme un dossier de fichiers web hors-ligne (HTML/JS/CSS) en exécutables Windows protégés par licence (<strong>installateur</strong> et <strong>portable</strong>) et, en option, en <strong>APK Android</strong>.</p>
+  <h3>Étapes</h3>
+  <ol class="steps">
+    <li><strong>Parcourir…</strong> : choisissez le dossier source de votre SaaS (il doit contenir votre page principale, ex. <code>index.html</code>).</li>
+    <li>Renseignez le <strong>nom du produit</strong> (repris dans le nom des fichiers et le dossier de licence).</li>
+    <li>Ajustez au besoin la lettre du logo, le point d'entrée et la version.</li>
+    <li>Cochez les <strong>formats</strong> voulus et laissez l'<strong>obfuscation</strong> activée.</li>
+    <li>Cliquez sur <strong>Compiler</strong> et suivez le <strong>déroulement</strong> en direct.</li>
+    <li>À la fin, cliquez sur <strong>Ouvrir le dossier de sortie</strong> pour récupérer les fichiers produits.</li>
+  </ol>
+  <h3>Champs du formulaire</h3>
+  <table>
+    <tr><th>Champ</th><th>Description</th></tr>
+    <tr><td>Dossier source *</td><td>Dossier du SaaS (HTML/JS/CSS). Obligatoire.</td></tr>
+    <tr><td>Nom du produit *</td><td>Nom affiché et nom des fichiers. Ex. « Facturo ».</td></tr>
+    <tr><td>Lettre du logo</td><td>Lettre du carré de marque. Défaut : initiale du nom.</td></tr>
+    <tr><td>Point d'entrée</td><td>Fichier HTML chargé au démarrage. Défaut : index.html.</td></tr>
+    <tr><td>Version</td><td>Version du produit. Défaut : 1.0.0.</td></tr>
+    <tr><td>Formats</td><td>Installateur (Setup), Portable et/ou Android (APK).</td></tr>
+    <tr><td>Protection</td><td>Obfusquer le code (recommandé) : minification + brouillage.</td></tr>
+  </table>
+  <h3>Formats de sortie</h3>
+  <ul>
+    <li><strong>Installateur (Setup)</strong> : installe l'application, crée les raccourcis bureau/menu Démarrer, fournit un désinstallateur. Ex. <code>Facturo-Setup-1.0.0.exe</code>.</li>
+    <li><strong>Portable</strong> : exécutable autonome, copiable sur une clé USB, sans installation. Ex. <code>Facturo-Portable-1.0.0.exe</code>.</li>
+    <li><strong>Android (APK)</strong> : application Android (WebView) signée, avec le même écran d'activation et le même code machine à 16 caractères que les versions Windows. Ex. <code>Facturo-1.0.0.apk</code>. Le client active l'APK avec une clé liée au code machine affiché par l'application Android.</li>
+  </ul>
+  <h3>Déroulement et artefacts</h3>
+  <p>Le journal affiche trois phases : <strong>protection</strong> du code (taille avant/après, alertes de références externes), <strong>assemblage</strong> de la coquille, <strong>empaquetage</strong>. Les erreurs apparaissent en rouge. À la fin, la liste des fichiers produits s'affiche.</p>
+  <div class="box warn">
+    <strong>Références externes.</strong> Si votre SaaS charge des ressources en ligne (CDN, polices distantes, API), l'Usine émet une alerte : ces références casseront en mode 100 % hors-ligne. Rendez-les locales avant de compiler.
+  </div>
+  <div class="box">
+    <strong>Prérequis.</strong> La compilation utilise Node.js (présent sur le PC de développement) et la chaîne d'outils du dépôt. L'APK nécessite en plus la chaîne Android locale (<code>tools/android</code>, installée automatiquement au premier besoin par <code>npm run android:setup</code>). Une compilation dure environ 1 à 2 minutes. Une seule compilation peut tourner à la fois.
+  </div>
+</div>
+
+<div class="page section">
+  <h2>8. Émission — générer les clés de licence</h2>
+  <p>Ce menu produit les clés <code>SASSO1…</code> que vous envoyez à vos clients. Chaque clé est signée par votre <strong>clé privée fabricant</strong> et liée au code machine indiqué. La clé privée reste sur ce PC.</p>
+  <h3>Étapes</h3>
+  <ol class="steps">
+    <li>Le client doit d'abord être enregistré dans l'onglet <strong>Clients</strong>, et sa machine dans l'onglet <strong>Appareils</strong> (son code machine).</li>
+    <li>Choisissez le <strong>client</strong> dans la liste (téléphone et ville se remplissent seuls).</li>
+    <li>Choisissez sa <strong>machine</strong> dans la liste : le code machine s'affiche tout seul, il n'est pas modifiable. Réglez la formule, le nombre de machines (slots) et la durée en mois.</li>
+    <li>Cliquez sur <strong>Créer et attacher la machine</strong>.</li>
+    <li>La clé s'affiche à droite : <strong>Copier la clé</strong> ou <strong>Enregistrer (.txt)</strong>.</li>
+    <li>Envoyez la clé (ou le fichier .txt) au client, qui la colle dans son application.</li>
+  </ol>
+  <h3>Champs du formulaire</h3>
+  <table>
+    <tr><th>Champ</th><th>Description</th></tr>
+    <tr><td>Client *</td><td>Liste des clients enregistrés (onglet Clients).</td></tr>
+    <tr><td>Machine du client *</td><td>Liste des machines de ce client (onglet Appareils).</td></tr>
+    <tr><td>Téléphone / Ville</td><td>Renseignés automatiquement d'après la fiche client.</td></tr>
+    <tr><td>Formule</td><td>Standard, Pro, Business, Entreprise (pré-remplie d'après la fiche client).</td></tr>
+    <tr><td>Machines (slots)</td><td>Nombre de postes autorisés (1 à 16).</td></tr>
+    <tr><td>Durée (mois)</td><td>Validité en mois. 0 = illimitée.</td></tr>
+    <tr><td>Code machine</td><td>Rempli automatiquement par la machine choisie (non modifiable).</td></tr>
+    <tr><td>Libellé machine</td><td>Rempli d'après la machine, modifiable.</td></tr>
+  </table>
+  <h3>Tableau des licences émises</h3>
+  <p>Liste toutes vos licences : référence, client, formule, machines utilisées/autorisées, expiration, statut (active / évaluation / révoquée). Actions :</p>
+  <ul>
+    <li><strong>Copier clé</strong> : récupère la dernière clé émise pour cette licence.</li>
+    <li><strong>Révoquer</strong> : marque la licence comme révoquée dans votre registre ; elle ne peut plus être ré-émise ni rattachée à une machine.</li>
+    <li><strong>✕</strong> : retire la licence de la liste (définitif ; à réserver aux licences créées par erreur).</li>
+  </ul>
+  <div class="box ok">
+    <strong>Le fichier .txt</strong> enregistré ne contient que la clé : le client la copie en entier dans l'application. Une clé est valable uniquement pour le(s) code(s) machine attaché(s).
+  </div>
+</div>
+
+<div class="page section">
+  <h2>9. Journal</h2>
+  <p>La traçabilité des accès et des décisions. Chaque ligne horodate un événement.</p>
+  <table>
+    <tr><th>Colonne</th><th>Contenu</th></tr>
+    <tr><td>Horodatage</td><td>Date et heure de l'événement.</td></tr>
+    <tr><td>Type</td><td>accès, démarrage, bloqué, activation, activation-cli…</td></tr>
+    <tr><td>Machine</td><td>Code machine concerné.</td></tr>
+    <tr><td>Client</td><td>Nom du client associé, le cas échéant.</td></tr>
+    <tr><td>Détail</td><td>Motif ou référence de licence.</td></tr>
+  </table>
+  <p>Le sélecteur choisit le nombre de lignes affichées (80 / 300 / 1000). Le bouton <strong>Actualiser</strong> recharge le journal.</p>
+</div>
+
+<div class="page section">
+  <h2>10. Licence</h2>
+  <p>L'état de la protection de <strong>cette installation</strong> (la Console elle-même), et non des licences client.</p>
+  <h3>Détails affichés</h3>
+  <ul>
+    <li>Bénéficiaire, formule, nombre de machines autorisées.</li>
+    <li>Dates de délivrance et d'expiration, fonctionnalités.</li>
+    <li>Emplacement (installation classique ou portable), dossier de données, signature fabricant.</li>
+  </ul>
+  <h3>Machines attachées et sécurité</h3>
+  <p>Le tableau liste les machines de la licence, avec la mention « ce PC » pour le poste courant. L'encart Sécurité confirme : clé Ed25519 vérifiée, scellement lié au PC (et signale une lecture matérielle dégradée si besoin).</p>
+  <h3>Actions</h3>
+  <ul>
+    <li><strong>Copier le code machine</strong> : pour demander une nouvelle clé.</li>
+    <li><strong>Ouvrir le dossier de données</strong> : accès aux fichiers locaux.</li>
+    <li><strong>Saisir une nouvelle clé</strong> : remplace la licence actuelle.</li>
+    <li><strong>Désactiver cette machine</strong> : retire la licence de ce PC (une nouvelle clé sera nécessaire).</li>
+  </ul>
+</div>
+
+<div class="page section">
+  <h2>11. Réglages</h2>
+  <h3>Identité de la boutique</h3>
+  <p>Le <strong>nom affiché</strong> et le <strong>téléphone de support</strong> présentés à vos clients. Bouton <strong>Enregistrer</strong>.</p>
+  <h3>Données</h3>
+  <p>Tout est stocké sur ce PC, dans le dossier de l'application. Aucune donnée ne sort de la machine.</p>
+  <ul>
+    <li><strong>Sauvegarder (copie .db)</strong> : exporte une copie de la base SQLite.</li>
+    <li><strong>Effacer les données locales</strong> : supprime tous les clients et appareils de ce PC (action définitive).</li>
+  </ul>
+  <div class="box warn">
+    <strong>Sauvegardez régulièrement.</strong> La base contient votre fichier clients et vos licences. Une copie .db vous permet de restaurer votre activité en cas de problème.
+  </div>
+</div>
+
+<div class="page section">
+  <h2>12. Flux complet : de la compilation à l'activation client</h2>
+  <ol class="steps">
+    <li><strong>Compiler</strong> : dans l'Usine, transformez votre SaaS en .exe (Setup + Portable) et/ou en .apk Android.</li>
+    <li><strong>Livrer</strong> : envoyez le .exe au client (téléchargement, clé USB…).</li>
+    <li><strong>Code machine</strong> : le client lance l'app ; l'écran de licence affiche son code machine, qu'il vous envoie.</li>
+    <li><strong>Émettre</strong> : dans Émission, créez la licence et attachez ce code machine ; copiez la clé.</li>
+    <li><strong>Transmettre</strong> : envoyez la clé (ou le fichier .txt) au client.</li>
+    <li><strong>Activer</strong> : le client colle la clé et clique sur Activer. L'app s'ouvre, scellée à son poste.</li>
+    <li><strong>Suivre</strong> : retrouvez le client et sa machine dans Clients / Appareils ; l'activité dans le Journal.</li>
+  </ol>
+  <div class="box ok">
+    <strong>Résultat.</strong> L'application ne fonctionne que sur la machine autorisée, avec une clé signée par vous. Le code source est minifié et obfusqué, empaqueté dans une archive asar.
+  </div>
+</div>
+
+<div class="page section">
+  <h2>13. Sécurité et bonnes pratiques</h2>
+  <ul>
+    <li><strong>Clé privée fabricant</strong> : elle reste sur votre PC (fichier <code>vendor/vendor-keys.json</code>). Ne la partagez jamais ; elle permet de signer des licences.</li>
+    <li><strong>Signature Ed25519</strong> : chaque clé est signée et vérifiée ; toute modification est rejetée.</li>
+    <li><strong>Scellement machine</strong> : la licence activée est chiffrée avec des ancres matérielles. Une réinstallation de Windows (nouvel identifiant machine) invalide le scellement.</li>
+    <li><strong>Protection du code</strong> : minification + obfuscation + asar. C'est une dissuasion solide, pas un chiffrement inviolable.</li>
+    <li><strong>Sandbox</strong> : l'application cliente tourne sans accès Node.js, avec une politique de sécurité stricte (CSP).</li>
+    <li><strong>Révocation</strong> : « Révoquer » dans l'Émission annule la licence dans votre registre. Sans serveur, un PC déjà activé garde sa clé : refusez simplement de ré-émettre ou de rattacher une machine.</li>
+    <li><strong>Sauvegardes</strong> : exportez régulièrement la base .db depuis les Réglages.</li>
+  </ul>
+</div>
+
+<div class="page section">
+  <h2>14. Dépannage et questions fréquentes</h2>
+  <h3>L'Usine affiche « chaîne d'outils introuvable »</h3>
+  <p>Le dossier du dépôt (contenant <code>factory/</code> et <code>node_modules</code>) n'est pas localisé. Cliquez sur <strong>Indiquer le dossier du dépôt SassOmar…</strong> et sélectionnez-le. Sur le PC de développement, il est détecté automatiquement.</p>
+  <h3>La compilation échoue</h3>
+  <p>Lisez le déroulement (les erreurs sont en rouge). Causes fréquentes : Node.js absent, point d'entrée introuvable dans le dossier source, ou une autre compilation déjà en cours. Une seule compilation peut tourner à la fois.</p>
+  <h3>« Node.js est introuvable »</h3>
+  <p>Installez Node.js sur ce PC, ou définissez la variable d'environnement <code>SASSOMAR_NODE</code> vers l'exécutable Node.</p>
+  <h3>Le client ne peut pas activer sa clé</h3>
+  <p>Vérifiez que la clé est copiée <strong>en entier</strong> (sans espace ni saut de ligne ajouté) et que le code machine attaché correspond bien à celui du client. Une clé n'est valable que pour les machines attachées.</p>
+  <h3>L'application cliente affiche des références externes</h3>
+  <p>Votre SaaS charge des ressources en ligne. Rendez-les locales (fichiers joints) puis recompilez : le mode hors-ligne exige que tout soit embarqué.</p>
+  <h3>La Console est verrouillée au démarrage</h3>
+  <p>La licence de ce PC est expirée, révoquée ou le matériel a changé. Copiez le code machine (menu Licence ou écran de gate) et demandez une clé renouvelée.</p>
+  <div class="box">
+    <strong>Support.</strong> Pour toute question, contactez votre revendeur avec le code machine de ce PC (visible en bas de la barre latérale).
+  </div>
+</div>
+
+</body>
+</html>

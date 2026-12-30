@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:;">
+<title>SassOmar — Console</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="boot" class="boot">Chargement…</div>
+
+<!-- ==================== ECRAN LICENCE ==================== -->
+<main id="gate" class="gate hidden">
+  <div class="gate-card">
+    <div class="brand">
+      <div class="brand-mark">S</div>
+      <div>
+        <h1>SassOmar <span>Console</span></h1>
+        <p id="gate-kicker">Application sous licence</p>
+      </div>
+    </div>
+
+    <div id="gate-body"></div>
+
+    <div class="gate-foot">
+      <div class="mini" id="gate-version">—</div>
+      <div class="mini">Besoin d'aide ? Contactez votre revendeur avec le code machine.</div>
+    </div>
+  </div>
+</main>
+
+<!-- ==================== CONSOLE ==================== -->
+<div id="shell" class="shell hidden">
+  <aside class="side">
+    <div class="side-brand">
+      <div class="brand-mark small">S</div>
+      <div>
+        <strong>SassOmar</strong>
+        <em id="side-plan">Formule</em>
+      </div>
+    </div>
+    <nav id="nav">
+      <button class="tab active" data-view="dash"><i>▦</i>Tableau de bord</button>
+      <button class="tab" data-view="clients"><i>▤</i>Clients</button>
+      <button class="tab" data-view="devices"><i>▣</i>Appareils</button>
+      <button class="tab" data-view="factory"><i>⚒</i>Usine</button>
+      <button class="tab" data-view="keygen"><i>✍</i>Émission</button>
+      <button class="tab" data-view="log"><i>≡</i>Journal</button>
+      <button class="tab" data-view="licence"><i>✦</i>Licence</button>
+      <button class="tab" data-view="settings"><i>⚙</i>Réglages</button>
+    </nav>
+    <div class="side-foot">
+      <div class="lic-pill" id="side-lic">—</div>
+      <div class="mini" id="side-machine">—</div>
+    </div>
+  </aside>
+
+  <section class="main">
+    <header class="top">
+      <div>
+        <h2 id="view-title">Tableau de bord</h2>
+        <p class="muted" id="view-sub">Vue d'ensemble de votre activité</p>
+      </div>
+      <div class="top-actions">
+        <button class="ghost" id="btn-recheck">Vérifier la licence</button>
+        <span class="status-dot" id="status-dot"></span>
+      </div>
+    </header>
+    <div id="banner"></div>
+
+    <div class="view" id="view-dash">
+      <div class="cards" id="stat-cards"></div>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Derniers événements</h3>
+          <div class="table-wrap"><table id="dash-log"></table></div>
+        </div>
+        <div class="panel">
+          <h3>Répartition par formule</h3>
+          <div id="plan-bars"></div>
+          <h3 class="mt18">Licence</h3>
+          <div id="dash-lic"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="view hidden" id="view-clients">
+      <div class="panel">
+        <div class="row-tools">
+          <input id="client-search" type="search" placeholder="Rechercher un nom, un téléphone, une ville…">
+          <button class="primary" id="btn-new-client">+ Nouveau client</button>
+          <button class="ghost" id="btn-export-clients">Export CSV</button>
+        </div>
+        <div id="client-form" class="form hidden">
+          <div class="form-grid">
+            <label>Nom *</label><input id="c-name" maxlength="80">
+            <label>Téléphone</label><input id="c-phone" maxlength="30" placeholder="+213 …">
+            <label>Ville</label><input id="c-city" maxlength="60">
+            <label>Formule</label>
+            <select id="c-plan">
+              <option>Standard</option><option>Pro</option><option>Business</option><option>Entreprise</option>
+            </select>
+            <label>Statut</label>
+            <select id="c-status"><option value="actif">Actif</option><option value="suspendu">Suspendu</option></select>
+            <label>Note</label><textarea id="c-note" rows="2" maxlength="400"></textarea>
+          </div>
+          <div class="form-actions">
+            <button class="primary" id="btn-save-client">Enregistrer</button>
+            <button class="ghost" id="btn-cancel-client">Annuler</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table id="clients-table"></table></div>
+        <div id="clients-empty" class="empty hidden">
+          <strong>Aucun client pour le moment</strong>
+          <span>Cliquez sur « Nouveau client » pour enregistrer votre première fiche.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="view hidden" id="view-devices">
+      <div class="panel">
+        <div class="row-tools">
+          <div class="csearch" id="device-search-wrap">
+            <input id="device-filter" type="text" name="device-search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Rechercher un client par nom ou téléphone…">
+            <button type="button" class="csearch-clear hidden" id="btn-clear-device-filter" title="Vider la recherche">×</button>
+            <div id="device-filter-results" class="csearch-results hidden"></div>
+            <div id="device-selected" class="csearch-picked hidden">
+              <div>
+                <strong id="device-selected-name">—</strong>
+                <span class="mini" id="device-selected-phone"></span>
+              </div>
+              <button type="button" class="link" id="btn-clear-device-client">Tous</button>
+            </div>
+          </div>
+          <button class="primary" id="btn-new-device">+ Attacher des machines</button>
+          <button class="ghost" id="btn-export-devices">Export CSV</button>
+        </div>
+
+        <div id="device-form" class="dev-attach hidden">
+          <div class="dev-card">
+            <div class="dev-card-head">
+              <div>
+                <span class="mini">Client</span>
+                <strong id="d-picked-name">—</strong>
+                <em id="d-picked-phone"></em>
+              </div>
+              <button type="button" class="plus" id="btn-more-device" title="Ajouter une machine">+</button>
+            </div>
+            <ul id="d-pending" class="dev-pending"></ul>
+            <div id="d-pending-empty" class="mini dev-pending-empty">Aucune machine. Cliquez sur + pour en ajouter une.</div>
+            <div class="form-actions">
+              <button class="primary" id="btn-save-device">Attacher</button>
+              <button class="ghost" id="btn-cancel-device">Annuler</button>
+            </div>
+          </div>
+          <div id="device-mask" class="dev-mask hidden">
+            <div class="dev-mask-head">
+              <strong>Ajouter une machine</strong>
+              <button type="button" class="link" id="btn-close-mask">Fermer</button>
+            </div>
+            <label class="dev-field">Code machine *<input id="d-code" maxlength="40" placeholder="ABCD-EFGH-IJKL-MNOP"></label>
+            <label class="dev-field">Libellé<input id="d-label" maxlength="60" placeholder="PC bureau"></label>
+            <label class="dev-field">Système
+              <select id="d-platform"><option>Windows</option><option>Android</option><option>macOS</option><option>Autre</option></select>
+            </label>
+            <div class="form-actions">
+              <button class="primary" id="btn-add-pending">Ajouter à la liste</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap"><table id="devices-table"></table></div>
+        <div id="devices-empty" class="empty hidden">
+          <strong>Aucun client à afficher</strong>
+          <span>Enregistrez un client dans l'onglet Clients pour lui rattacher des machines.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="view hidden" id="view-factory">
+      <div class="panel">
+        <h3>Compiler un SaaS hors-ligne en .exe ou .apk</h3>
+        <p class="muted" id="fac-status">—</p>
+        <div class="form-actions mt10" id="fac-root-row">
+          <button class="ghost" id="btn-fac-root">Indiquer le dossier du dépôt SassOmar…</button>
+        </div>
+        <div class="form mt12">
+          <div class="form-grid">
+            <label>Dossier source *</label>
+            <div class="row-tools">
+              <input id="fac-input" readonly placeholder="Dossier contenant index.html, app.js, styles.css…">
+              <button class="ghost" id="btn-fac-pick">Parcourir…</button>
+            </div>
+            <label>Nom du produit *</label><input id="fac-name" maxlength="60" placeholder="Ex. Facturo">
+            <label>Lettre du logo</label><input id="fac-mark" maxlength="2" placeholder="F">
+            <label>Point d'entrée</label><input id="fac-entry" maxlength="80" value="index.html">
+            <label>Version</label><input id="fac-version" maxlength="20" value="1.0.0">
+            <label>Formats</label>
+            <div class="row-tools">
+              <label class="chk"><input type="checkbox" id="fac-nsis" checked> Installateur (Setup)</label>
+              <label class="chk"><input type="checkbox" id="fac-portable" checked> Portable</label>
+              <label class="chk"><input type="checkbox" id="fac-apk" checked> Android (APK)</label>
+            </div>
+            <label>Protection</label>
+            <label class="chk"><input type="checkbox" id="fac-obf" checked> Obfusquer le code (recommandé)</label>
+          </div>
+          <div class="form-actions">
+            <button class="primary" id="btn-fac-build">Compiler</button>
+            <button class="danger hidden" id="btn-fac-cancel">Annuler</button>
+          </div>
+        </div>
+        <h3 class="mt18">Déroulement</h3>
+        <pre class="console" id="fac-log">En attente d'une compilation…</pre>
+        <div id="fac-artifacts" class="mt12"></div>
+        <div class="form-actions mt10">
+          <button class="ghost hidden" id="btn-fac-open">Ouvrir le dossier de sortie</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="view hidden" id="view-keygen">
+      <p class="muted" id="kg-status">—</p>
+      <div class="grid-2 mt10">
+        <div class="panel">
+          <h3>Nouvelle licence client</h3>
+          <div class="form-grid">
+            <label>Client *</label>
+            <div class="csearch kg-csearch">
+              <input id="kg-client-search" type="text" name="kg-client-search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Rechercher un client par nom ou téléphone…">
+              <div id="kg-client-results" class="csearch-results hidden"></div>
+            </div>
+            <label>Machine du client *</label><select id="kg-machine"></select>
+            <label>Téléphone</label><input id="kg-phone" readonly placeholder="—">
+            <label>Ville</label><input id="kg-city" readonly placeholder="—">
+            <label>Formule</label>
+            <select id="kg-plan"><option>Standard</option><option selected>Pro</option><option>Business</option><option>Entreprise</option></select>
+            <label>Machines (slots)</label><input id="kg-slots" type="number" min="1" max="16" value="1">
+            <label>Durée (mois)</label><input id="kg-months" type="number" min="0" max="120" value="12" placeholder="0 = illimitée">
+            <label>Code machine</label><input id="kg-code" readonly placeholder="Choisissez une machine">
+            <label>Libellé machine</label><input id="kg-label" maxlength="60" placeholder="PC bureau">
+          </div>
+          <p class="mini mt10 hidden" id="kg-machine-hint"><span id="kg-machine-hint-text">Aucune machine enregistrée pour ce client : ajoutez-la dans l'onglet</span> <button class="link" id="btn-kg-devices">Appareils</button>.</p>
+          <div class="form-actions">
+            <button class="primary" id="btn-kg-create">Créer et attacher la machine</button>
+          </div>
+          <p class="mini mt10">La clé privée du fabricant reste sur ce PC. La clé émise n'est valable que pour le code machine indiqué.</p>
+        </div>
+        <div class="panel">
+          <h3>Clé à envoyer au client</h3>
+          <div id="kg-info" class="muted">Aucune clé émise pour l'instant.</div>
+          <textarea class="key mt10" id="kg-key" readonly placeholder="SASSO1.xxxxx.xxxxx"></textarea>
+          <div class="form-actions">
+            <button class="ghost" id="btn-kg-copy" disabled>Copier la clé</button>
+            <button class="ghost" id="btn-kg-save" disabled>Enregistrer (.txt)</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Licences émises</h3>
+        <div class="table-wrap"><table id="kg-table"></table></div>
+        <div id="kg-empty" class="empty hidden"><strong>Aucune licence émise</strong><span>Créez une licence ci-dessus pour commencer.</span></div>
+      </div>
+    </div>
+
+    <div class="view hidden" id="view-log">
+      <div class="panel">
+        <div class="row-tools">
+          <select id="log-limit">
+            <option value="80">80 dernières lignes</option>
+            <option value="300">300 dernières lignes</option>
+            <option value="1000">1000 dernières lignes</option>
+          </select>
+          <button class="ghost" id="btn-refresh-log">Actualiser</button>
+        </div>
+        <div class="table-wrap"><table id="log-table"></table></div>
+      </div>
+    </div>
+
+    <div class="view hidden" id="view-licence">
+      <div class="grid-2">
+        <div class="panel" id="lic-details"></div>
+        <div class="panel">
+          <h3>Machines attachées</h3>
+          <div class="table-wrap"><table id="lic-bindings"></table></div>
+          <h3 class="mt18">Sécurité</h3>
+          <div id="lic-security"></div>
+        </div>
+      </div>
+      <div class="panel actions-panel">
+        <button class="ghost" id="btn-copy-code">Copier le code machine</button>
+        <button class="ghost" id="btn-open-dir">Ouvrir le dossier de données</button>
+        <button class="ghost" id="btn-replace-key">Saisir une nouvelle clé</button>
+        <button class="danger" id="btn-deactivate">Désactiver cette machine</button>
+      </div>
+    </div>
+
+    <div class="view hidden" id="view-settings">
+      <div class="panel">
+        <h3>Identité de la boutique</h3>
+        <div class="form-grid">
+          <label>Nom affiché</label><input id="s-company" maxlength="60">
+          <label>Téléphone de support</label><input id="s-support" maxlength="30">
+        </div>
+        <div class="form-actions"><button class="primary" id="btn-save-settings">Enregistrer</button></div>
+      </div>
+      <div class="panel">
+        <h3>Données</h3>
+        <p class="muted">Tout est stocké sur ce PC, dans le dossier de l'application. Aucune donnée ne sort de la machine.</p>
+        <div class="form-actions">
+          <button class="ghost" id="btn-backup">Sauvegarder (copie .db)</button>
+          <button class="danger" id="btn-reset">Effacer les données locales</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+<script src="app.js"></script>
+</body>
+</html>

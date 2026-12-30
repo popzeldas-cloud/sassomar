@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;">
+<title>Activation</title>
+<link rel="stylesheet" href="gate.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="mark" id="brand-mark">S</div>
+    <div>
+      <h1 id="brand-name">Application</h1>
+      <p id="gate-version">Version —</p>
+    </div>
+  </header>
+  <div class="lic-bar" id="lic-bar">Vérification de la licence…</div>
+
+  <main id="gate" class="hidden">
+    <div class="alert bad hidden" id="alert"></div>
+    <div class="lock hidden" id="lock">
+      <div class="icon">🔒</div>
+      <h2>Accès suspendu</h2>
+      <p class="muted">Envoyez votre code machine à votre fournisseur pour recevoir une nouvelle clé.</p>
+    </div>
+
+    <div id="step-1">
+      <ol class="steps">
+        <li>Copiez le <strong>code machine</strong> de cet appareil et envoyez-le à votre fournisseur (WhatsApp, e-mail…).</li>
+        <li>Vous recevez une <strong>clé SASSO1…</strong> valable uniquement pour cet appareil.</li>
+        <li>Collez-la ci-dessous puis appuyez sur <strong>Activer</strong>.</li>
+      </ol>
+      <p class="lbl">Code machine de cet appareil</p>
+      <div class="code-box"><code id="mcode">…</code><button class="ghost" id="btn-copy">Copier</button></div>
+    </div>
+
+    <label class="lbl" for="key-input">Clé de licence reçue</label>
+    <textarea id="key-input" class="key" placeholder="SASSO1.xxxxx.xxxxx" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
+    <div class="actions">
+      <button class="primary" id="btn-activate">Activer la licence</button>
+      <button class="ghost" id="btn-paste">Coller</button>
+    </div>
+  </main>
+
+  <div id="boot" class="boot">Chargement…</div>
+</div>
+<script src="nacl.js"></script>
+<script src="pub.js"></script>
+<script src="gate.js"></script>
+</body>
+</html>

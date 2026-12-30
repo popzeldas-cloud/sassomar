@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dist-keygen/
+pkg/
+pkg2/
+release/
+shots/
+vendor/
+tools/android/
+factory/.build/
+factory/dist/
+.scratch*
+*.lnk
+npm-install.log
+probe.cjs
+*.log
